@@ -108,8 +108,7 @@ fi
 
 #parcellite &
 
-if [ -f /etc/SuSE-release ]; then
-    #DEFAULT_SESSION=/home/b2/karlf/usr/bin/stumpwm
+if [ -f /etc/arch-release ]; then
     DEFAULT_SESSION=stumpwm
 else
 #   DEFAULT_SESSION=startfluxbox
