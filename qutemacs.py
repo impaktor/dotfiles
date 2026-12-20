@@ -44,12 +44,21 @@ c.tabs.new_position.unrelated = "next"
 c.tabs.wrap = True
 
 # Configure external editor.
-c.editor.command = ["emacsclient", "{}"]
-# # alternativ c.editor.command = ["emacsclient", "-c", "{}"]
+c.editor.command = ["emacsclient", "-c", "{}"]
+
+# Rebind view-source key to open with editor, not in-brwoser:
+config.bind("gf", "view-source --edit")
 
 # Configure title format for tabs.
 c.tabs.title.format = "{perc} {index} {current_title}"
 
+# Turn off jellyfin asking about notifications:
+config.set("content.notifications.enabled", False, "*://localhost:8096/*")
+# or do it globally:
+# c.content.notifications.enabled = False
+
+# Don't ask about defaulting to using some service for mailto: links
+config.set("content.register_protocol_handler", False)
 
 # c.url.start_pages = "file:///home/kf.."
 # c.url.default_page = "file:///home/kf.."
@@ -309,6 +318,11 @@ config.bind(";Z", "hint all spawn --detach mpv {hint-url}")
 # config.bind("<Alt-m>", "hint all spawn --detach mpv {hint-url}")
 # config.bind("<Alt-m>", "hint links spawn --detach mpv {hint-url}")
 
+# Prefer rapid mode to yank, rather than open:
+config.bind(";r", "hint --rapid links yank")
+# ;R has behaviour as ;r in vanlilla
+config.bind(";R", "hint --rapid links tab-bg")
+
 
 # 'hint title userscript show-title.sh'
 c.hints.selectors.update({"title": ["[title]"]})
@@ -328,9 +342,9 @@ c.hints.selectors["all"].append("#page-header__search-button")
 # http://downforeveryoneorjustme.com
 c.url.searchengines = {
     # Websearch:
-    "DEFAULT": "https://duckduckgo.com/?q={}",
+    "DEFAULT": "https://html.duckduckgo.com/html?q={}",
     # DEFAULT: "https://duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion/?q={}",
-    "duck-html": "https://html.duckduckgo.com/html?q={}",
+    "duck": "https://duckduckgo.com/?q={}",
     "image": "https://duckduckgo.com/?q={}&ia=images&iax=images",
     "s": "https://www.startpage.com/do/search{}",
     "g": "https://www.google.com/search?q={}",
