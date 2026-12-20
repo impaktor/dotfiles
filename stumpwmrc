@@ -643,6 +643,22 @@ then run the command synchronously and collect the output."
 (define-key *root-map* (kbd ".") "toggle-split")
 
 
+;;;; Claude-desktop ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Fix needing to switch desktop twice to leave the one with a running
+;; instance of this electron-based app
+
+;; Prevent Claude Desktop from stealing / re-claiming focus
+(push '(:class "claude-desktop") *deny-raise-request*)
+
+;; Also try these common class names used by the app
+(push '(:class "Claude") *deny-raise-request*)
+(push '(:class "com.anthropic.Claude") *deny-raise-request*)
+
+;; Next, try below, if above doesn't work:
+;; (push '(:class "claude-desktop") *deny-raise-request*)
+;; (push '(:class "claude-desktop") *deny-map-request*)  ; only if needed
+
+
 ;;;; Swank ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ;; With swank installed (use quicklisp, rather than Emacs/ELPA), we
