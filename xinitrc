@@ -44,6 +44,16 @@ if [ -f /etc/arch-release ]; then
     setxkbmap se &
 fi
 
+# Only XDG_RUNTIME_DIR is defined by default
+# https://wiki.archlinux.org/title/XDG_Base_Directory
+# analogous to /etc
+XDG_CONFIG_HOME=$HOME/.config
+# analogous to /var/cache
+XDG_CACHE_HOME=$HOME/.cache
+# analogous to /usr/share
+XDG_DATA_HOME=$HOME/.local/share
+
+
 # XSET OPTIONS.
 # use "xset -q" to see values.
 xset -b &                          #Turn off beeps:
